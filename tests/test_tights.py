@@ -1,8 +1,10 @@
 """Client-facing stocking resources must remain usable in the combined pack."""
 import json
 from pathlib import Path
+import struct
 import unittest
 import zipfile
+import zlib
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +23,40 @@ PATTERNS = (
     "sentry", "dune", "coast", "wild", "ward", "eye", "vex", "tide", "snout", "rib", "spire",
     "wayfinder", "shaper", "silence", "raiser", "host", "flow", "bolt",
 )
+
+
+def alpha_channel(png):
+    """Alpha values of an 8-bit non-interlaced RGBA PNG (no third-party imaging library needed)."""
+    assert png[:8] == b"\x89PNG\r\n\x1a\n"
+    position, data = 8, b""
+    while position < len(png):
+        size, kind = struct.unpack(">I4s", png[position:position + 8])
+        chunk = png[position + 8:position + 8 + size]
+        if kind == b"IHDR":
+            width, height, depth, color, _, _, interlace = struct.unpack(">IIBBBBB", chunk)
+            assert (depth, color, interlace) == (8, 6, 0), "RGBA 8-bit expected"
+        elif kind == b"IDAT":
+            data += chunk
+        position += 12 + size
+    raw, stride, rows, previous = zlib.decompress(data), width * 4, [], bytearray(width * 4)
+    for y in range(height):
+        kind, line = raw[y * (stride + 1)], bytearray(raw[y * (stride + 1) + 1:(y + 1) * (stride + 1)])
+        for i in range(stride):
+            left = line[i - 4] if i >= 4 else 0
+            up, corner = previous[i], previous[i - 4] if i >= 4 else 0
+            if kind == 1:
+                line[i] = (line[i] + left) & 255
+            elif kind == 2:
+                line[i] = (line[i] + up) & 255
+            elif kind == 3:
+                line[i] = (line[i] + (left + up) // 2) & 255
+            elif kind == 4:
+                guess = left + up - corner
+                best = min((abs(guess - left), left), (abs(guess - up), up), (abs(guess - corner), corner))[1]
+                line[i] = (line[i] + best) & 255
+        rows.append(line)
+        previous = line
+    return width, height, [row[x * 4 + 3] for row in rows for x in range(width)]
 
 
 def resource_path(identifier, directory, extension):
@@ -65,15 +101,33 @@ class StockingPackTests(unittest.TestCase):
         self.assertTrue(all(sprite.endswith("_meowtights_hidden") for sprite in sprites),
                         "The combined pack must not hide ordinary armor trims")
 
-    def test_invisible_armor_has_no_player_armor_layers(self):
+    def test_invisible_armor_is_a_faint_silhouette_not_a_full_model(self):
         equipment = self.json("assets/meowtights/equipment/invisible_armor.json")["layers"]
-        self.assertNotIn("humanoid", equipment)
-        self.assertNotIn("humanoid_leggings", equipment)
+        self.assertEqual({"humanoid", "humanoid_leggings", "horse_body"}, set(equipment))
         for layer_type, layers in equipment.items():
             for layer in layers:
                 self.assertIn(resource_path(layer["texture"], f"textures/entity/equipment/{layer_type}", ".png"),
                               self.archive.namelist())
+        for layer_type in ("humanoid", "humanoid_leggings"):
+            width, height, alpha = alpha_channel(self.archive.read(
+                f"assets/meowtights/textures/entity/equipment/{layer_type}/invisible_armor.png"))
+            self.assertEqual((64, 32), (width, height))
+            opaque = sum(1 for value in alpha if value > 0)
+            self.assertGreater(opaque, 60, f"{layer_type}: the accents must exist")
+            self.assertLess(opaque, 400, f"{layer_type}: the armor must stay mostly transparent")
+            self.assertTrue(all(value in (0, 255) for value in alpha),
+                            "armor render types are cutout: only fully opaque or fully transparent pixels")
 
+    def test_invisible_armor_trims_stay_hidden_on_both_layers(self):
+        atlas = self.json("assets/minecraft/atlases/armor_trims.json")
+        sprites = {source["sprite"] for source in atlas["sources"]}
+        for layer in ("humanoid", "humanoid_leggings"):
+            for pattern in PATTERNS:
+                self.assertIn(f"minecraft:trims/entity/{layer}/{pattern}_meowtights_hidden", sprites)
+
+    def test_stocking_assets_do_not_depend_on_the_invisible_armor(self):
+        for style in STYLES:
+            self.assertEqual({"humanoid_leggings"}, set(self.json(f"assets/meowtights/equipment/stockings/{style}.json")["layers"]))
 
 if __name__ == "__main__":
     unittest.main()

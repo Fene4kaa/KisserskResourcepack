@@ -1,9 +1,12 @@
-"""Update badge and stocking sources without recompressing unrelated assets.
+"""Update badge, stocking and Farmer Evolution sources without recompressing unrelated assets.
 
 Run with Python 3: python -B scripts/update_pack.py
-The source files under assets/ are authoritative. Repeated runs with identical
-sources produce identical ZIP bytes. This handles the repository's single-disk,
-non-ZIP64 archive; managed assets remain an appended suffix.
+The source files under assets/ are authoritative for badges and MeowTights. The
+Farmer Evolution namespace (assets/farmer_evolution/) is taken from that plugin's
+resource pack, ../FarmerEvolution/resourcepack in the MeowSystemPlugin monorepo
+(or --farmer-evolution DIR); it is not duplicated here. Repeated runs with
+identical sources produce identical ZIP bytes. This handles the repository's
+single-disk, non-ZIP64 archive; managed assets remain an appended suffix.
 """
 import argparse
 import hashlib
@@ -28,8 +31,22 @@ MANAGED_PATHS += ("assets/minecraft/atlases/armor_trims.json",) + tuple(
 )
 
 
-def is_managed(name):
-    return name in MANAGED_PATHS or name.startswith("assets/meowtights/")
+FARMER_PREFIX = "assets/farmer_evolution/"
+FARMER_DEFAULT = ROOT.parent / "FarmerEvolution" / "resourcepack"
+
+
+def farmer_paths(farmer_source):
+    """Pack-relative names of every Farmer Evolution asset, in a stable order."""
+    if farmer_source is None:
+        return ()
+    base = Path(farmer_source)
+    return tuple(path.relative_to(base).as_posix()
+                 for path in sorted((base / "assets" / "farmer_evolution").rglob("*")) if path.is_file())
+
+
+def is_managed(name, farmer=False):
+    return (name in MANAGED_PATHS or name.startswith("assets/meowtights/")
+            or (farmer and name.startswith(FARMER_PREFIX)))
 
 
 def directory_records(raw, archive):
@@ -46,10 +63,12 @@ def directory_records(raw, archive):
     return records, cursor
 
 
-def update_archive(archive_path, source_root):
+def update_archive(archive_path, source_root, farmer_source=None):
     """Preserve original local/central records and replace the managed suffix."""
     archive_path = Path(archive_path)
     source_root = Path(source_root)
+    farmer_files = farmer_paths(farmer_source)
+    farmer = farmer_source is not None
     raw = archive_path.read_bytes()
     with zipfile.ZipFile(io.BytesIO(raw)) as original:
         records, end = directory_records(raw, original)
@@ -63,8 +82,10 @@ def update_archive(archive_path, source_root):
                 or offset != original.start_dir or size != end - original.start_dir
                 or len(trailer) != 22 + comment_size):
             raise ValueError("Unsupported multi-disk, ZIP64 or prefixed archive")
-        managed = [(info, record) for info, record in records if is_managed(info.filename)]
-        kept = [(info, record) for info, record in records if not is_managed(info.filename)]
+        if not farmer and any(info.filename.startswith(FARMER_PREFIX) for info, _ in records):
+            raise ValueError("The archive holds Farmer Evolution assets: pass --farmer-evolution DIR")
+        managed = [(info, record) for info, record in records if is_managed(info.filename, farmer)]
+        kept = [(info, record) for info, record in records if not is_managed(info.filename, farmer)]
         suffix_start = min((info.header_offset for info, _ in managed), default=original.start_dir)
         if any(info.header_offset >= suffix_start for info, _ in kept):
             raise ValueError("Managed entries must follow all original archive entries")
@@ -72,12 +93,13 @@ def update_archive(archive_path, source_root):
 
     generated = io.BytesIO()
     with zipfile.ZipFile(generated, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as badges:
-        for name in MANAGED_PATHS:
+        for name in MANAGED_PATHS + farmer_files:
             info = zipfile.ZipInfo(name, (2026, 10, 27, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.create_system = 3
             info.external_attr = 0o100644 << 16
-            badges.writestr(info, (source_root / name).read_bytes(), compresslevel=9)
+            source = Path(farmer_source) if name.startswith(FARMER_PREFIX) else source_root
+            badges.writestr(info, (source / name).read_bytes(), compresslevel=9)
     badge_raw = generated.getvalue()
     with zipfile.ZipFile(generated) as badges:
         badge_records, _ = directory_records(badge_raw, badges)
@@ -103,8 +125,10 @@ def update_archive(archive_path, source_root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", nargs="?", type=Path, default=ROOT / "KisserskPack.zip")
+    parser.add_argument("--farmer-evolution", type=Path, default=FARMER_DEFAULT if FARMER_DEFAULT.is_dir() else None,
+                        help="resource pack directory of Farmer Evolution (default: ../FarmerEvolution/resourcepack)")
     args = parser.parse_args()
-    print(f"{update_archive(args.archive, ROOT)}  {args.archive.name}")
+    print(f"{update_archive(args.archive, ROOT, args.farmer_evolution)}  {args.archive.name}")
 
 
 if __name__ == "__main__":
