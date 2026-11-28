@@ -1,0 +1,7 @@
+{
+  "layers": {
+    "humanoid": [{"texture": "meowtights:invisible_armor/chainmail"}],
+    "humanoid_leggings": [{"texture": "meowtights:invisible_armor/chainmail"}],
+    "horse_body": [{"texture": "meowtights:invisible_armor"}]
+  }
+}

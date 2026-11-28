@@ -30,12 +30,20 @@ MANAGED_PATHS += ("assets/minecraft/atlases/armor_trims.json",) + tuple(
     if path.is_file()
 )
 
-# The MeowDoggie bone models (scripts/build_bone_models.py). The collar itself stays an original archive entry.
+# These composite item definitions reference the original collar and vanilla bone.
 MANAGED_PATHS += tuple(
     path.relative_to(ROOT).as_posix()
     for path in sorted((ROOT / "assets/meowdoggie").rglob("*"))
     if path.is_file()
 )
+RETIRED_BONE_ASSETS = frozenset((
+    "assets/meowdoggie/items/bone.json",
+    "assets/meowdoggie/models/item/bone.json",
+    "assets/meowdoggie/textures/item/bone.png",
+    "assets/meowdoggie/models/item/collar_bone.json",
+    *(f"assets/meowdoggie/models/item/collar_{style}_bone.json"
+      for style in ("red", "blue", "green", "purple", "black")),
+))
 
 FARMER_PREFIX = "assets/farmer_evolution/"
 FARMER_DEFAULT = ROOT.parent / "FarmerEvolution" / "resourcepack"
@@ -51,7 +59,7 @@ def farmer_paths(farmer_source):
 
 
 def is_managed(name, farmer=False):
-    return (name in MANAGED_PATHS or name.startswith("assets/meowtights/")
+    return (name in MANAGED_PATHS or name in RETIRED_BONE_ASSETS or name.startswith("assets/meowtights/")
             or (farmer and name.startswith(FARMER_PREFIX)))
 
 

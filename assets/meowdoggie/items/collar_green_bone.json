@@ -1,6 +1,9 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "meowdoggie:item/collar_green_bone"
+    "type": "minecraft:composite",
+    "models": [
+      {"type": "minecraft:model", "model": "meowdoggie:item/collar_green"},
+      {"type": "minecraft:model", "model": "minecraft:item/bone"}
+    ]
   }
 }

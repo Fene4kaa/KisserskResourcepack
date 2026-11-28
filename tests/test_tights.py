@@ -1,5 +1,6 @@
 """Client-facing stocking resources must remain usable in the combined pack."""
 import json
+import os
 from pathlib import Path
 import struct
 import unittest
@@ -23,10 +24,11 @@ PATTERNS = (
     "sentry", "dune", "coast", "wild", "ward", "eye", "vex", "tide", "snout", "rib", "spire",
     "wayfinder", "shaper", "silence", "raiser", "host", "flow", "bolt",
 )
+ARMOR_MATERIALS = ("leather", "chainmail", "iron", "golden", "diamond", "netherite", "copper", "turtle")
 
 
-def alpha_channel(png):
-    """Alpha values of an 8-bit non-interlaced RGBA PNG (no third-party imaging library needed)."""
+def rgba_pixels(png):
+    """Pixels of an 8-bit non-interlaced RGBA PNG (no third-party library needed)."""
     assert png[:8] == b"\x89PNG\r\n\x1a\n"
     position, data = 8, b""
     while position < len(png):
@@ -56,7 +58,7 @@ def alpha_channel(png):
                 line[i] = (line[i] + best) & 255
         rows.append(line)
         previous = line
-    return width, height, [row[x * 4 + 3] for row in rows for x in range(width)]
+    return width, height, [tuple(row[x * 4:x * 4 + 4]) for row in rows for x in range(width)]
 
 
 def resource_path(identifier, directory, extension):
@@ -67,7 +69,7 @@ def resource_path(identifier, directory, extension):
 class StockingPackTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.archive = zipfile.ZipFile(ROOT / "KisserskPack.zip")
+        cls.archive = zipfile.ZipFile(os.environ.get("KISSERSK_PACK", ROOT / "KisserskPack.zip"))
 
     @classmethod
     def tearDownClass(cls):
@@ -101,22 +103,26 @@ class StockingPackTests(unittest.TestCase):
         self.assertTrue(all(sprite.endswith("_meowtights_hidden") for sprite in sprites),
                         "The combined pack must not hide ordinary armor trims")
 
-    def test_invisible_armor_is_a_faint_silhouette_not_a_full_model(self):
-        equipment = self.json("assets/meowtights/equipment/invisible_armor.json")["layers"]
-        self.assertEqual({"humanoid", "humanoid_leggings", "horse_body"}, set(equipment))
-        for layer_type, layers in equipment.items():
-            for layer in layers:
-                self.assertIn(resource_path(layer["texture"], f"textures/entity/equipment/{layer_type}", ".png"),
-                              self.archive.namelist())
-        for layer_type in ("humanoid", "humanoid_leggings"):
-            width, height, alpha = alpha_channel(self.archive.read(
-                f"assets/meowtights/textures/entity/equipment/{layer_type}/invisible_armor.png"))
-            self.assertEqual((64, 32), (width, height))
-            opaque = sum(1 for value in alpha if value > 0)
-            self.assertGreater(opaque, 60, f"{layer_type}: the accents must exist")
-            self.assertLess(opaque, 400, f"{layer_type}: the armor must stay mostly transparent")
-            self.assertTrue(all(value in (0, 255) for value in alpha),
-                            "armor render types are cutout: only fully opaque or fully transparent pixels")
+    def test_ghost_silhouette_palettes_are_distinct_and_leave_armor_faces_transparent(self):
+        palettes = {}
+        for material in ARMOR_MATERIALS:
+            with self.subTest(material=material):
+                asset = self.json(f"assets/meowtights/equipment/invisible_armor/{material}.json")["layers"]
+                self.assertEqual({"humanoid", "humanoid_leggings", "horse_body"}, set(asset))
+                colors = set()
+                for layer_type in ("humanoid", "humanoid_leggings"):
+                    path = resource_path(asset[layer_type][0]["texture"], f"textures/entity/equipment/{layer_type}", ".png")
+                    width, height, pixels = rgba_pixels(self.archive.read(path))
+                    self.assertEqual((64, 32), (width, height))
+                    opaque = [p for p in pixels if p[3]]
+                    self.assertGreaterEqual(len(opaque), 60)
+                    self.assertLess(len(opaque), 300)
+                    self.assertTrue(all(p[3] == 255 for p in opaque))
+                    colors.update(p[:3] for p in opaque)
+                palettes[material] = frozenset(colors)
+        self.assertEqual(len(ARMOR_MATERIALS), len(set(palettes.values())))
+        self.assertTrue(all(r > g > b for r, g, b in palettes["copper"]))
+        self.assertTrue(all(max(c) < 165 for c in palettes["netherite"]))
 
     def test_invisible_armor_trims_stay_hidden_on_both_layers(self):
         atlas = self.json("assets/minecraft/atlases/armor_trims.json")
