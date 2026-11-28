@@ -30,6 +30,12 @@ MANAGED_PATHS += ("assets/minecraft/atlases/armor_trims.json",) + tuple(
     if path.is_file()
 )
 
+# The MeowDoggie bone models (scripts/build_bone_models.py). The collar itself stays an original archive entry.
+MANAGED_PATHS += tuple(
+    path.relative_to(ROOT).as_posix()
+    for path in sorted((ROOT / "assets/meowdoggie").rglob("*"))
+    if path.is_file()
+)
 
 FARMER_PREFIX = "assets/farmer_evolution/"
 FARMER_DEFAULT = ROOT.parent / "FarmerEvolution" / "resourcepack"

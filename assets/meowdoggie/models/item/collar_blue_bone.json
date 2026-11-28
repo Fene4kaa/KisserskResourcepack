@@ -1,0 +1,6 @@
+{
+  "parent": "meowdoggie:item/collar_bone",
+  "textures": {
+    "red": "meowdoggie:item/collar_blue"
+  }
+}
