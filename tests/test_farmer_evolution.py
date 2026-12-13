@@ -15,7 +15,9 @@ SPEC.loader.exec_module(UPDATER)
 SOURCE = UPDATER.FARMER_DEFAULT
 
 
-@unittest.skipUnless(SOURCE.is_dir(), "Farmer Evolution sources are not next to this repository")
+requires_source = unittest.skipUnless(SOURCE.is_dir(), "Farmer Evolution sources are not next to this repository")
+
+
 class FarmerEvolutionPackTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -27,6 +29,7 @@ class FarmerEvolutionPackTests(unittest.TestCase):
     def tearDownClass(cls):
         cls.archive.close()
 
+    @requires_source
     def test_every_farmer_source_file_is_in_the_pack_with_identical_bytes(self):
         expected = UPDATER.farmer_paths(SOURCE)
         self.assertGreater(len(expected), 5000)
@@ -37,7 +40,8 @@ class FarmerEvolutionPackTests(unittest.TestCase):
 
     def test_farmer_evolution_adds_only_its_own_namespace(self):
         outside = [n for n in self.names if n.startswith("assets/") and not n.split("/")[1] in
-                   {"minecraft", "meowguild", "meowdoggie", "kissersk", "judgmentnight", "meowtights", "farmer_evolution"}]
+                   {"minecraft", "meowguild", "meowdoggie", "kissersk", "judgmentnight", "meowtights",
+                    "farmer_evolution", "meowchristmas"}]
         self.assertEqual([], outside)
         for name in self.farmer:
             self.assertTrue(name.startswith("assets/farmer_evolution/"))
@@ -70,6 +74,7 @@ class FarmerEvolutionPackTests(unittest.TestCase):
         self.assertTrue(any(n.startswith("assets/meowdoggie/") for n in self.names))
         self.assertTrue(any(n.startswith("assets/judgmentnight/") for n in self.names))
 
+    @requires_source
     def test_rebuilding_is_reproducible(self):
         with tempfile.TemporaryDirectory() as directory:
             copy = Path(directory) / "KisserskPack.zip"
@@ -82,8 +87,9 @@ class FarmerEvolutionPackTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             copy = Path(directory) / "KisserskPack.zip"
             copy.write_bytes((ROOT / "KisserskPack.zip").read_bytes())
-            with self.assertRaises(ValueError):
-                UPDATER.update_archive(copy, ROOT)
+            for source in (None, Path(directory)):
+                with self.subTest(source=source), self.assertRaises(ValueError):
+                    UPDATER.update_archive(copy, ROOT, source)
 
 
 if __name__ == "__main__":

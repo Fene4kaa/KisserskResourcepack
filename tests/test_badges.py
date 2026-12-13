@@ -13,6 +13,11 @@ SPEC = importlib.util.spec_from_file_location(
 )
 UPDATER = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(UPDATER)
+CHRISTMAS_ASSETS = tuple(
+    f"assets/meowchristmas/{directory}/{item}.{extension}"
+    for item in ("gift", "snowman_hat")
+    for directory, extension in (("items", "json"), ("models/item", "json"), ("textures/item", "png"))
+)
 
 
 class BadgeArchiveTests(unittest.TestCase):
@@ -45,6 +50,11 @@ class BadgeArchiveTests(unittest.TestCase):
                     (ROOT / "assets/kissersk/font/badges.json").read_bytes(),
                     result.read("assets/kissersk/font/badges.json"),
                 )
+                self.assertCountEqual(
+                    CHRISTMAS_ASSETS, [n for n in result.namelist() if n.startswith("assets/meowchristmas/")]
+                )
+                for name in CHRISTMAS_ASSETS:
+                    self.assertEqual((ROOT / name).read_bytes(), result.read(name), name)
 
     def test_repeat_update_is_byte_identical_and_changed_badge_replaces_old_entry(self):
         # Appending duplicate names or keeping obsolete local records breaks this.
@@ -52,7 +62,7 @@ class BadgeArchiveTests(unittest.TestCase):
             base = Path(directory)
             archive = base / "pack.zip"
             sources = base / "sources"
-            for name in UPDATER.MANAGED_PATHS:
+            for name in UPDATER.MANAGED_PATHS + CHRISTMAS_ASSETS:
                 target = sources / name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes((ROOT / name).read_bytes())

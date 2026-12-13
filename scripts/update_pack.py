@@ -1,8 +1,8 @@
-"""Update badge, stocking and Farmer Evolution sources without recompressing unrelated assets.
+"""Update managed resources without recompressing unrelated assets.
 
 Run with Python 3: python -B scripts/update_pack.py
-The source files under assets/ are authoritative for badges and MeowTights. The
-Farmer Evolution namespace (assets/farmer_evolution/) is taken from that plugin's
+The local assets/ tree supplies badges, MeowTights, MeowDoggie composites
+and MeowChristmas. The Farmer Evolution namespace is taken from that plugin's
 resource pack, ../FarmerEvolution/resourcepack in the MeowSystemPlugin monorepo
 (or --farmer-evolution DIR); it is not duplicated here. Repeated runs with
 identical sources produce identical ZIP bytes. This handles the repository's
@@ -11,6 +11,7 @@ single-disk, non-ZIP64 archive; managed assets remain an appended suffix.
 import argparse
 import hashlib
 import io
+from itertools import chain
 from pathlib import Path
 import struct
 import zipfile
@@ -48,6 +49,13 @@ RETIRED_BONE_ASSETS = frozenset((
 FARMER_PREFIX = "assets/farmer_evolution/"
 FARMER_DEFAULT = ROOT.parent / "FarmerEvolution" / "resourcepack"
 
+# Append after Farmer Evolution to preserve the offsets of all earlier entries.
+CHRISTMAS_PATHS = tuple(
+    path.relative_to(ROOT).as_posix()
+    for path in sorted((ROOT / "assets/meowchristmas").rglob("*"))
+    if path.is_file()
+)
+
 
 def farmer_paths(farmer_source):
     """Pack-relative names of every Farmer Evolution asset, in a stable order."""
@@ -59,7 +67,8 @@ def farmer_paths(farmer_source):
 
 
 def is_managed(name, farmer=False):
-    return (name in MANAGED_PATHS or name in RETIRED_BONE_ASSETS or name.startswith("assets/meowtights/")
+    return (name in MANAGED_PATHS or name in RETIRED_BONE_ASSETS
+            or name.startswith(("assets/meowtights/", "assets/meowchristmas/"))
             or (farmer and name.startswith(FARMER_PREFIX)))
 
 
@@ -82,7 +91,7 @@ def update_archive(archive_path, source_root, farmer_source=None):
     archive_path = Path(archive_path)
     source_root = Path(source_root)
     farmer_files = farmer_paths(farmer_source)
-    farmer = farmer_source is not None
+    farmer = bool(farmer_files)
     raw = archive_path.read_bytes()
     with zipfile.ZipFile(io.BytesIO(raw)) as original:
         records, end = directory_records(raw, original)
@@ -107,7 +116,7 @@ def update_archive(archive_path, source_root, farmer_source=None):
 
     generated = io.BytesIO()
     with zipfile.ZipFile(generated, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as badges:
-        for name in MANAGED_PATHS + farmer_files:
+        for name in chain(MANAGED_PATHS, farmer_files, CHRISTMAS_PATHS):
             info = zipfile.ZipInfo(name, (2026, 10, 27, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.create_system = 3

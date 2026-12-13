@@ -1,6 +1,6 @@
 # KisserskResourcepack
 
-Ресурспак для Minecraft Java Edition (Kissersk + MeowGuild Altar + MeowTights + Farmer Evolution).
+Ресурспак для Minecraft Java Edition (Kissersk + MeowGuild Altar + MeowTights + Farmer Evolution + MeowChristmasSeason).
 
 - **Целевая версия:** Minecraft Java 26.2, формат 88.0 (`min_format`/`max_format`).
 - **Формат:** `.zip`, структура с `pack.mcmeta` в корне
@@ -17,6 +17,11 @@
 | `kissersk` | Четыре баджа профессий: кирка, красное яблоко, наковальня, палочка со звездой; отдельный шрифт `kissersk:badges` |
 | `meowtights` | 48 расцветок чулков для поножей: модели экипировки, парные наклонённые иконки, однотонные, полосатые, градиентные и радужные текстуры; невидимая броня |
 | `farmer_evolution` | Farmer Evolution: 198 культур (модели стадий, семян и урожая), предмет «Селекционный стол», фоны вкладки достижений; 5611 файлов, принадлежат плагину FarmerEvolution и берутся из `FarmerEvolution/resourcepack` |
+| `meowchristmas` | MeowChristmasSeason: подарок `gift` и шапка снеговика `snowman_hat` — определения предметов, модели и текстуры |
+
+### Подарок и шапка снеговика (MeowChristmasSeason)
+
+В [KisserskPack.zip](KisserskPack.zip) добавлены шесть файлов из `assets/meowchristmas/`. Все 6079 прежних записей, включая корневые `pack.mcmeta` и `pack.png`, сохранены побайтно. Всего в архиве 6085 записей. Служебные паки `evasion-packs/` не менялись.
 
 ### Чулочки и невидимая броня (MeowTights 1.9.1)
 
@@ -44,9 +49,9 @@ MeowChat задаёт font key явно только компоненту бад
 Для шахтёра используется оригинальный `assets/minecraft/textures/item/iron_pickaxe.png`, извлечённый без изменения пикселей из установленного клиента Minecraft 1.21.11. SHA-1 исходного PNG: `385134078cafbacd0efd98ae192097d3448e9163`. Яблоко фермера, маг и кузнец оставлены побайтно прежними. В предпросмотре заменена только колонка шахтёра. Глифы, привязка к профессиям и JAR не менялись.
 
 Обновить текущий архив из исходников: `python -B scripts/update_pack.py KisserskPack.zip`.
-Скрипт обновляет исходники баджей и MeowTights совместно; повторный запуск с теми же источниками даёт те же байты. Прочие ZIP-записи и служебные паки AntiXray не перепаковываются.
+Скрипт обновляет баджи, MeowTights, комбинированные модели MeowDoggie, Farmer Evolution и MeowChristmasSeason совместно; повторный запуск с теми же источниками даёт те же байты. Прочие ZIP-записи и служебные паки AntiXray не перепаковываются.
 
-SHA-1 [общего пака для MeowTights 1.9.1](KisserskPack.zip) (6079 записей): `170e06d5fa056444f4ddccebf45652938f4e19d6`. Изменены только текстуры невидимой брони.
+SHA-1 [общего пака с MeowChristmasSeason](KisserskPack.zip): `4fbf5daacd9bc7c30d419226b9723e42ef17674c`.
 При обновлении дождитесь доступности нового файла на хостинге, прежде чем менять хеш на сервере.
 
 ### Обновлённая форма ошейника
@@ -80,13 +85,13 @@ python -B -m unittest discover -s tests -v
 
 ## Установка (сервер)
 
-Загрузите `KisserskPack.zip` на доступный игрокам HTTPS-хостинг и укажите прямую ссылку в `server.properties`.
+Загрузите `KisserskPack.zip` на доступный игрокам HTTPS-хостинг и укажите прямую ссылку в `server.properties`. Отдельный ресурспак MeowChristmasSeason раздавать не нужно: подарок и шапка снеговика уже входят в общий ZIP.
 
 ### Настройка `server.properties`
 
 ```properties
 resource-pack=https://your-pack-host.example/KisserskPack.zip
-resource-pack-sha1=170e06d5fa056444f4ddccebf45652938f4e19d6
+resource-pack-sha1=4fbf5daacd9bc7c30d419226b9723e42ef17674c
 ```
 
 Замените пример URL фактической ссылкой на загруженный архив. Хеш должен совпадать с содержимым по этой ссылке.
@@ -97,7 +102,7 @@ resource-pack-sha1=170e06d5fa056444f4ddccebf45652938f4e19d6
 resource-pack-prompt={"text":"Установите KisserskPack для корректного отображения","color":"light_purple"}
 ```
 
-> **Важно:** `resource-pack-sha1` — это SHA-1 **самого zip-файла**, который раздаётся клиентам. Если пересобрать/перепаковать архив, хеш изменится и его нужно обновить в `server.properties`, иначе клиенты отклонят скачанный пак. Указанный хеш относится к опубликованному ZIP с восьмигранным ошейником и скрытием тоста. Файлы GitHub raw кэшируются на несколько минут: после замены архива подождите, прежде чем менять хеш на сервере.
+> **Важно:** `resource-pack-sha1` — это SHA-1 **самого zip-файла**, который раздаётся клиентам. Если байты архива изменились, обновите хеш в `server.properties`, иначе клиенты отклонят скачанный пак. Указанный хеш относится к общему ZIP с MeowChristmasSeason. Файлы GitHub raw кэшируются на несколько минут: после замены архива подождите, прежде чем менять хеш на сервере.
 
 **MeowTights:** при раздаче объединённого ZIP через `server.properties` отключите отдельную автораздачу в `plugins/MeowTights/config.yml`:
 
@@ -124,6 +129,7 @@ resource-pack:
 | Косточка во рту (MeowDoggie 2.1) | `33ebb7d2eea7a1444cd615e89052e47bb7d6cf56` | + 14 файлов `assets/meowdoggie`: модель `bone`, комбинированная `collar_bone` и 5 вариантов `collar_<цвет>_bone` с предметами и текстурой; прежние записи не изменены |
 | MeowDoggie 2.5 | `d4fde02f6a29ea5697c20370ec534195aada42c6` | Пять совместных моделей из исходного ошейника и ванильной кости; прежние модели кости удалены |
 | MeowTights 1.9.1 | `170e06d5fa056444f4ddccebf45652938f4e19d6` | Прежний призрачный силуэт невидимой брони в цветах восьми материалов, без верхнего кольца шлема; остальные записи прежние |
+| MeowChristmasSeason в составе KisserskPack | `4fbf5daacd9bc7c30d419226b9723e42ef17674c` | + 6 файлов `assets/meowchristmas/` для подарка и шапки снеговика; прежние 6079 записей не изменены |
 
 Для отката верните заранее сохранённый ZIP и его соответствующий SHA-1 из таблицы; для версии до evasion это `517453c16593d2777a8054339fdf94a29d47080d`. Таблица содержит исторические имена тегов прежнего отдельного репозитория; таких коротких тегов в текущем монорепозитории нет. Не восстанавливайте случайный архив со старым хешем.
 
@@ -137,7 +143,7 @@ Get-FileHash .\KisserskPack.zip -Algorithm SHA1
 
 ## Обновление пака
 
-1. Обновите исходники в `assets/` и выполните `python -B scripts/update_pack.py` либо замените готовый `KisserskPack.zip`.
+1. Обновите исходники в `assets/` и выполните `python -B scripts/update_pack.py` либо замените готовый `KisserskPack.zip`. Если источники Farmer Evolution находятся не в `../FarmerEvolution/resourcepack/`, передайте `--farmer-evolution DIR`, где `DIR` содержит `assets/farmer_evolution/`.
 2. Пересчитайте SHA-1; проверьте ZIP командой `python -B -m unittest discover -s tests -v`.
 3. Запушьте архив и обновите `resource-pack` / `resource-pack-sha1` в `server.properties`, предпочтительно используя URL точного коммита. Проверьте доступность файла с этим хешем по ссылке.
 4. Полностью перезапустите сервер и переподключитесь; отдельную автораздачу MeowTights оставьте выключенной.

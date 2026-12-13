@@ -1,0 +1,76 @@
+{
+  "textures": {
+    "fabric": "meowchristmas:item/snowman_hat",
+    "particle": "#fabric"
+  },
+  "elements": [
+    {
+      "name": "ivory_fur_brim",
+      "from": [3.4, 8, 3.4],
+      "to": [12.6, 9.7, 12.6],
+      "faces": {
+        "north": {"uv": [1.0, 8.5, 9.28, 9.72], "texture": "#fabric"},
+        "south": {"uv": [2.0, 8.5, 10.28, 9.72], "texture": "#fabric"},
+        "west": {"uv": [1.0, 8.5, 9.28, 9.72], "texture": "#fabric"},
+        "east": {"uv": [2.0, 8.5, 10.28, 9.72], "texture": "#fabric"},
+        "up": {"uv": [1.0, 8.5, 9.28, 15.12], "texture": "#fabric"},
+        "down": {"uv": [1.0, 8.5, 9.28, 15.12], "texture": "#fabric"}
+      }
+    },
+    {
+      "name": "red_lower_crown",
+      "from": [4, 9.55, 4],
+      "to": [12, 12, 12],
+      "faces": {
+        "north": {"uv": [2.5, 0.5, 9.7, 2.26], "texture": "#fabric"},
+        "south": {"uv": [3.5, 0.5, 10.7, 2.26], "texture": "#fabric"},
+        "west": {"uv": [2.5, 0.5, 9.7, 2.26], "texture": "#fabric"},
+        "east": {"uv": [3.5, 0.5, 10.7, 2.26], "texture": "#fabric"},
+        "up": {"uv": [2.5, 0.5, 9.7, 6.26], "texture": "#fabric"},
+        "down": {"uv": [2.5, 0.5, 9.7, 6.26], "texture": "#fabric"}
+      }
+    },
+    {
+      "name": "sloped_red_crown",
+      "from": [5.1, 10.55, 4.7],
+      "to": [12.25, 14.05, 11.3],
+      "rotation": {"origin": [8.5, 10.55, 8], "axis": "z", "angle": -22.5},
+      "faces": {
+        "north": {"uv": [4.0, 0.5, 10.44, 3.02], "texture": "#fabric"},
+        "south": {"uv": [5.0, 0.5, 11.44, 3.02], "texture": "#fabric"},
+        "west": {"uv": [4.0, 0.5, 9.94, 3.02], "texture": "#fabric"},
+        "east": {"uv": [5.0, 0.5, 10.94, 3.02], "texture": "#fabric"},
+        "up": {"uv": [4.0, 0.5, 10.44, 5.25], "texture": "#fabric"},
+        "down": {"uv": [4.0, 0.5, 10.44, 5.25], "texture": "#fabric"}
+      }
+    },
+    {
+      "name": "turned_over_tip",
+      "from": [9.5, 11.55, 5.95],
+      "to": [14.45, 14.25, 10.05],
+      "rotation": {"origin": [9.5, 13.2, 8], "axis": "z", "angle": -22.5},
+      "faces": {
+        "north": {"uv": [1.0, 0.5, 5.45, 2.44], "texture": "#fabric"},
+        "south": {"uv": [2.0, 0.5, 6.45, 2.44], "texture": "#fabric"},
+        "west": {"uv": [1.0, 0.5, 4.69, 2.44], "texture": "#fabric"},
+        "east": {"uv": [2.0, 0.5, 5.69, 2.44], "texture": "#fabric"},
+        "up": {"uv": [1.0, 0.5, 5.45, 3.45], "texture": "#fabric"},
+        "down": {"uv": [1.0, 0.5, 5.45, 3.45], "texture": "#fabric"}
+      }
+    },
+    {
+      "name": "ivory_pompom",
+      "from": [13.4, 9.7, 6.45],
+      "to": [16.4, 12.65, 9.55],
+      "rotation": {"origin": [14.9, 11.1, 8], "axis": "z", "angle": -22.5},
+      "faces": {
+        "north": {"uv": [2.5, 8.5, 5.2, 10.62], "texture": "#fabric"},
+        "south": {"uv": [3.5, 8.5, 6.2, 10.62], "texture": "#fabric"},
+        "west": {"uv": [2.5, 8.5, 5.29, 10.62], "texture": "#fabric"},
+        "east": {"uv": [3.5, 8.5, 6.29, 10.62], "texture": "#fabric"},
+        "up": {"uv": [2.5, 8.5, 5.2, 10.73], "texture": "#fabric"},
+        "down": {"uv": [2.5, 8.5, 5.2, 10.73], "texture": "#fabric"}
+      }
+    }
+  ]
+}
