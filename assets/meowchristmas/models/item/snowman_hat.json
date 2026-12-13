@@ -3,6 +3,41 @@
     "fabric": "meowchristmas:item/snowman_hat",
     "particle": "#fabric"
   },
+  "display": {
+    "head": {
+      "translation": [0, 4.4, 0],
+      "scale": [1.82, 1.82, 1.82]
+    },
+    "gui": {
+      "rotation": [25, -25, 0],
+      "translation": [-1.25, -2.5, 0],
+      "scale": [0.95, 0.95, 0.95]
+    },
+    "thirdperson_righthand": {
+      "rotation": [75, -25, 0],
+      "translation": [0, 3, -0.5],
+      "scale": [0.5, 0.5, 0.5]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [75, 155, 0],
+      "translation": [0, 3, -0.5],
+      "scale": [0.5, 0.5, 0.5]
+    },
+    "firstperson_righthand": {
+      "rotation": [10, -25, 0],
+      "translation": [-1, 1, -1.5],
+      "scale": [0.5, 0.5, 0.5]
+    },
+    "firstperson_lefthand": {
+      "rotation": [10, 155, 0],
+      "translation": [-1, 1, -1.5],
+      "scale": [0.5, 0.5, 0.5]
+    },
+    "ground": {
+      "translation": [-1, 0, 0],
+      "scale": [0.45, 0.45, 0.45]
+    }
+  },
   "elements": [
     {
       "name": "ivory_fur_brim",
