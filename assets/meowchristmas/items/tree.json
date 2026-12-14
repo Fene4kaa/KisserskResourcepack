@@ -1,0 +1,496 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "meowchristmas:item/tree/fir"
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "index": 0,
+        "cases": [
+          {
+            "when": "star_gold",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/star_gold"
+            }
+          },
+          {
+            "when": "star_red",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/star_red"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "index": 1,
+        "cases": [
+          {
+            "when": "lights_warm",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/lights_warm"
+            }
+          },
+          {
+            "when": "lights_color",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/lights_color"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "index": 2,
+        "cases": [
+          {
+            "when": "tinsel_gold",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/tinsel_gold"
+            }
+          },
+          {
+            "when": "tinsel_silver",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/tinsel_silver"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "index": 3,
+        "cases": [
+          {
+            "when": "presents",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/presents"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "index": 4,
+        "cases": [
+          {
+            "when": "ball_red",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook0/ball_red"
+            }
+          },
+          {
+            "when": "ball_gold",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook0/ball_gold"
+            }
+          },
+          {
+            "when": "ball_blue",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook0/ball_blue"
+            }
+          },
+          {
+            "when": "ball_silver",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook0/ball_silver"
+            }
+          },
+          {
+            "when": "bell",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook0/bell"
+            }
+          },
+          {
+            "when": "candy",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook0/candy"
+            }
+          },
+          {
+            "when": "snowflake",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook0/snowflake"
+            }
+          },
+          {
+            "when": "gingerbread",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook0/gingerbread"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "index": 5,
+        "cases": [
+          {
+            "when": "ball_red",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook1/ball_red"
+            }
+          },
+          {
+            "when": "ball_gold",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook1/ball_gold"
+            }
+          },
+          {
+            "when": "ball_blue",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook1/ball_blue"
+            }
+          },
+          {
+            "when": "ball_silver",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook1/ball_silver"
+            }
+          },
+          {
+            "when": "bell",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook1/bell"
+            }
+          },
+          {
+            "when": "candy",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook1/candy"
+            }
+          },
+          {
+            "when": "snowflake",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook1/snowflake"
+            }
+          },
+          {
+            "when": "gingerbread",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook1/gingerbread"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "index": 6,
+        "cases": [
+          {
+            "when": "ball_red",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook2/ball_red"
+            }
+          },
+          {
+            "when": "ball_gold",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook2/ball_gold"
+            }
+          },
+          {
+            "when": "ball_blue",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook2/ball_blue"
+            }
+          },
+          {
+            "when": "ball_silver",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook2/ball_silver"
+            }
+          },
+          {
+            "when": "bell",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook2/bell"
+            }
+          },
+          {
+            "when": "candy",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook2/candy"
+            }
+          },
+          {
+            "when": "snowflake",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook2/snowflake"
+            }
+          },
+          {
+            "when": "gingerbread",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook2/gingerbread"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "index": 7,
+        "cases": [
+          {
+            "when": "ball_red",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook3/ball_red"
+            }
+          },
+          {
+            "when": "ball_gold",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook3/ball_gold"
+            }
+          },
+          {
+            "when": "ball_blue",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook3/ball_blue"
+            }
+          },
+          {
+            "when": "ball_silver",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook3/ball_silver"
+            }
+          },
+          {
+            "when": "bell",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook3/bell"
+            }
+          },
+          {
+            "when": "candy",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook3/candy"
+            }
+          },
+          {
+            "when": "snowflake",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook3/snowflake"
+            }
+          },
+          {
+            "when": "gingerbread",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook3/gingerbread"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "index": 8,
+        "cases": [
+          {
+            "when": "ball_red",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook4/ball_red"
+            }
+          },
+          {
+            "when": "ball_gold",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook4/ball_gold"
+            }
+          },
+          {
+            "when": "ball_blue",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook4/ball_blue"
+            }
+          },
+          {
+            "when": "ball_silver",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook4/ball_silver"
+            }
+          },
+          {
+            "when": "bell",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook4/bell"
+            }
+          },
+          {
+            "when": "candy",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook4/candy"
+            }
+          },
+          {
+            "when": "snowflake",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook4/snowflake"
+            }
+          },
+          {
+            "when": "gingerbread",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook4/gingerbread"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "index": 9,
+        "cases": [
+          {
+            "when": "ball_red",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook5/ball_red"
+            }
+          },
+          {
+            "when": "ball_gold",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook5/ball_gold"
+            }
+          },
+          {
+            "when": "ball_blue",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook5/ball_blue"
+            }
+          },
+          {
+            "when": "ball_silver",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook5/ball_silver"
+            }
+          },
+          {
+            "when": "bell",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook5/bell"
+            }
+          },
+          {
+            "when": "candy",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook5/candy"
+            }
+          },
+          {
+            "when": "snowflake",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook5/snowflake"
+            }
+          },
+          {
+            "when": "gingerbread",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook5/gingerbread"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      }
+    ]
+  }
+}

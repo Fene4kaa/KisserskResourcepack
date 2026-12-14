@@ -1,0 +1,142 @@
+{
+  "textures": {
+    "art": "meowchristmas:item/tree/art",
+    "particle": "#art"
+  },
+  "gui_light": "front",
+  "display": {
+    "gui": {
+      "rotation": [
+        9,
+        14,
+        0
+      ],
+      "translation": [
+        0,
+        0.33,
+        0
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.46,
+        0.46,
+        0.46
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.88,
+        0.88,
+        0.88
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        6,
+        24,
+        4
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.58,
+        0.58,
+        0.58
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        12,
+        26,
+        6
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.47,
+        0.47,
+        0.47
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        6,
+        24,
+        4
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.58,
+        0.58,
+        0.58
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        12,
+        26,
+        6
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.47,
+        0.47,
+        0.47
+      ]
+    }
+  },
+  "elements": [
+    {"from":[7.9475,4.819,11.4825],"to":[8.0525,4.924,12.4275],"rotation":{"origin":[8.0,0.0,8.0],"axis":"y","angle":-45},"faces":{"north":{"texture":"#art","uv":[0,0,1,1]},"south":{"texture":"#art","uv":[0,0,1,1]},"west":{"texture":"#art","uv":[0,0,1,1]},"east":{"texture":"#art","uv":[0,0,1,1]},"up":{"texture":"#art","uv":[0,0,1,1]},"down":{"texture":"#art","uv":[0,0,1,1]}}},
+    {"from":[7.92125,4.63,12.29625],"to":[8.07875,4.945,12.45375],"rotation":{"origin":[8.0,0.0,8.0],"axis":"y","angle":-45},"faces":{"north":{"texture":"#art","uv":[0,0,1,1]},"south":{"texture":"#art","uv":[0,0,1,1]},"west":{"texture":"#art","uv":[0,0,1,1]},"east":{"texture":"#art","uv":[0,0,1,1]},"up":{"texture":"#art","uv":[0,0,1,1]},"down":{"texture":"#art","uv":[0,0,1,1]}}},
+    {"from":[7.81625,4.5355,12.20175],"to":[8.18375,4.7455,12.54825],"rotation":{"origin":[8.0,0.0,8.0],"axis":"y","angle":-45},"faces":{"north":{"texture":"#art","uv":[1,0,2,1]},"south":{"texture":"#art","uv":[1,0,2,1]},"west":{"texture":"#art","uv":[1,0,2,1]},"east":{"texture":"#art","uv":[1,0,2,1]},"up":{"texture":"#art","uv":[2,0,3,1]},"down":{"texture":"#art","uv":[1,0,2,1]}}},
+    {"from":[7.81625,3.21775,12.19125],"to":[8.18375,3.58525,12.55875],"rotation":{"origin":[8.0,0.0,8.0],"axis":"y","angle":-45},"faces":{"north":{"texture":"#art","uv":[5,0,6,1]},"south":{"texture":"#art","uv":[5,0,6,1]},"west":{"texture":"#art","uv":[5,0,6,1]},"east":{"texture":"#art","uv":[5,0,6,1]},"up":{"texture":"#art","uv":[5,0,6,1]},"down":{"texture":"#art","uv":[5,0,6,1]}}},
+    {"from":[7.37,3.475,11.745],"to":[8.63,3.685,13.005],"rotation":{"origin":[8.0,0.0,8.0],"axis":"y","angle":-45},"faces":{"north":{"texture":"#art","uv":[0,0,1,1]},"south":{"texture":"#art","uv":[0,0,1,1]},"west":{"texture":"#art","uv":[0,0,1,1]},"east":{"texture":"#art","uv":[0,0,1,1]},"up":{"texture":"#art","uv":[2,0,3,1]},"down":{"texture":"#art","uv":[1,0,2,1]}}},
+    {"from":[7.475,3.66925,11.85],"to":[8.525,3.82675,12.9],"rotation":{"origin":[8.0,0.0,8.0],"axis":"y","angle":-45},"faces":{"north":{"texture":"#art","uv":[1,0,2,1]},"south":{"texture":"#art","uv":[1,0,2,1]},"west":{"texture":"#art","uv":[1,0,2,1]},"east":{"texture":"#art","uv":[1,0,2,1]},"up":{"texture":"#art","uv":[2,0,3,1]},"down":{"texture":"#art","uv":[1,0,2,1]}}},
+    {"from":[7.58,3.79,11.955],"to":[8.42,4.315,12.795],"rotation":{"origin":[8.0,0.0,8.0],"axis":"y","angle":-45},"faces":{"north":{"texture":"#art","uv":[0,0,1,1]},"south":{"texture":"#art","uv":[0,0,1,1]},"west":{"texture":"#art","uv":[0,0,1,1]},"east":{"texture":"#art","uv":[0,0,1,1]},"up":{"texture":"#art","uv":[2,0,3,1]},"down":{"texture":"#art","uv":[1,0,2,1]}}},
+    {"from":[7.685,4.2625,12.06],"to":[8.315,4.4725,12.69],"rotation":{"origin":[8.0,0.0,8.0],"axis":"y","angle":-45},"faces":{"north":{"texture":"#art","uv":[2,0,3,1]},"south":{"texture":"#art","uv":[2,0,3,1]},"west":{"texture":"#art","uv":[2,0,3,1]},"east":{"texture":"#art","uv":[2,0,3,1]},"up":{"texture":"#art","uv":[2,0,3,1]},"down":{"texture":"#art","uv":[1,0,2,1]}}},
+    {"from":[7.7375,3.916,11.9445],"to":[7.8425,4.294,12.8055],"rotation":{"origin":[8.0,0.0,8.0],"axis":"y","angle":-45},"faces":{"north":{"texture":"#art","uv":[0,2,1,3]},"south":{"texture":"#art","uv":[0,2,1,3]},"west":{"texture":"#art","uv":[0,2,1,3]},"east":{"texture":"#art","uv":[0,2,1,3]},"up":{"texture":"#art","uv":[0,2,1,3]},"down":{"texture":"#art","uv":[0,2,1,3]}}},
+    {"from":[7.4645,4.357,12.13875],"to":[7.9055,4.693,12.61125],"rotation":{"origin":[8.0,0.0,8.0],"axis":"y","angle":-45},"faces":{"north":{"texture":"#art","uv":[5,0,6,1]},"south":{"texture":"#art","uv":[5,0,6,1]},"west":{"texture":"#art","uv":[5,0,6,1]},"east":{"texture":"#art","uv":[5,0,6,1]},"up":{"texture":"#art","uv":[5,0,6,1]},"down":{"texture":"#art","uv":[5,0,6,1]}}},
+    {"from":[8.0945,4.357,12.13875],"to":[8.5355,4.693,12.61125],"rotation":{"origin":[8.0,0.0,8.0],"axis":"y","angle":-45},"faces":{"north":{"texture":"#art","uv":[5,0,6,1]},"south":{"texture":"#art","uv":[5,0,6,1]},"west":{"texture":"#art","uv":[5,0,6,1]},"east":{"texture":"#art","uv":[5,0,6,1]},"up":{"texture":"#art","uv":[5,0,6,1]},"down":{"texture":"#art","uv":[5,0,6,1]}}},
+    {"from":[7.8425,4.3255,12.1125],"to":[8.1575,4.6405,12.6375],"rotation":{"origin":[8.0,0.0,8.0],"axis":"y","angle":-45},"faces":{"north":{"texture":"#art","uv":[6,0,7,1]},"south":{"texture":"#art","uv":[6,0,7,1]},"west":{"texture":"#art","uv":[6,0,7,1]},"east":{"texture":"#art","uv":[6,0,7,1]},"up":{"texture":"#art","uv":[6,0,7,1]},"down":{"texture":"#art","uv":[6,0,7,1]}}}
+  ]
+}
