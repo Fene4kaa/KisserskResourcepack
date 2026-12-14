@@ -1,0 +1,65 @@
+{
+  "music_disc.jingle_bell_rock": {
+    "sounds": [
+      {
+        "name": "meowchristmas:records/jingle_bell_rock",
+        "stream": true,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "music_disc.feliz_navidad": {
+    "sounds": [
+      {
+        "name": "meowchristmas:records/feliz_navidad",
+        "stream": true,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "music_disc.let_it_snow": {
+    "sounds": [
+      {
+        "name": "meowchristmas:records/let_it_snow",
+        "stream": true,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "music_disc.christmas_saves_the_year": {
+    "sounds": [
+      {
+        "name": "meowchristmas:records/christmas_saves_the_year",
+        "stream": true,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "music_disc.last_christmas": {
+    "sounds": [
+      {
+        "name": "meowchristmas:records/last_christmas",
+        "stream": true,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "music_disc.tri_belykh_konya": {
+    "sounds": [
+      {
+        "name": "meowchristmas:records/tri_belykh_konya",
+        "stream": true,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "music_disc.kaby_ne_bylo_zimy": {
+    "sounds": [
+      {
+        "name": "meowchristmas:records/kaby_ne_bylo_zimy",
+        "stream": true,
+        "attenuation_distance": 16
+      }
+    ]
+  }
+}

@@ -14,8 +14,13 @@ SPEC = importlib.util.spec_from_file_location(
 UPDATER = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(UPDATER)
 CHRISTMAS_ASSETS = tuple(
+    path.relative_to(ROOT).as_posix()
+    for path in (ROOT / "assets/meowchristmas").rglob("*")
+    if path.is_file()
+)
+REQUIRED_ITEMS = tuple(
     f"assets/meowchristmas/{directory}/{item}.{extension}"
-    for item in ("gift", "snowman_hat")
+    for item in ("gift", "snowman_hat", "disc_tri_belykh_konya", "disc_kaby_ne_bylo_zimy")
     for directory, extension in (("items", "json"), ("models/item", "json"), ("textures/item", "png"))
 )
 
@@ -50,6 +55,9 @@ class BadgeArchiveTests(unittest.TestCase):
                     (ROOT / "assets/kissersk/font/badges.json").read_bytes(),
                     result.read("assets/kissersk/font/badges.json"),
                 )
+                self.assertIn("assets/meowchristmas/items/tree.json", result.namelist())
+                for name in REQUIRED_ITEMS:
+                    self.assertIn(name, result.namelist())
                 self.assertCountEqual(
                     CHRISTMAS_ASSETS, [n for n in result.namelist() if n.startswith("assets/meowchristmas/")]
                 )

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "meowchristmas:item/disc_feliz_navidad"
+  }
+}

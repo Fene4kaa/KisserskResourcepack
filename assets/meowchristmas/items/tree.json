@@ -24,6 +24,20 @@
               "type": "minecraft:model",
               "model": "meowchristmas:item/tree/star_red"
             }
+          },
+          {
+            "when": "star_polar",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/star_polar"
+            }
+          },
+          {
+            "when": "star_emerald",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/star_emerald"
+            }
           }
         ],
         "fallback": {
@@ -48,6 +62,34 @@
               "type": "minecraft:model",
               "model": "meowchristmas:item/tree/lights_color"
             }
+          },
+          {
+            "when": "lights_ice",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/lights_ice"
+            }
+          },
+          {
+            "when": "lights_berry",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/lights_berry"
+            }
+          },
+          {
+            "when": "lights_candles",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/lights_candles"
+            }
+          },
+          {
+            "when": "lights_soul",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/lights_soul"
+            }
           }
         ],
         "fallback": {
@@ -71,6 +113,27 @@
             "model": {
               "type": "minecraft:model",
               "model": "meowchristmas:item/tree/tinsel_silver"
+            }
+          },
+          {
+            "when": "tinsel_pearl",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/tinsel_pearl"
+            }
+          },
+          {
+            "when": "tinsel_holly",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/tinsel_holly"
+            }
+          },
+          {
+            "when": "tinsel_candy",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/tinsel_candy"
             }
           }
         ],
@@ -155,6 +218,90 @@
               "type": "minecraft:model",
               "model": "meowchristmas:item/tree/hook0/gingerbread"
             }
+          },
+          {
+            "when": "petya",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook0/petya"
+            }
+          },
+          {
+            "when": "reindeer",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook0/reindeer"
+            }
+          },
+          {
+            "when": "stocking",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook0/stocking"
+            }
+          },
+          {
+            "when": "lantern",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook0/lantern"
+            }
+          },
+          {
+            "when": "icicle",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook0/icicle"
+            }
+          },
+          {
+            "when": "pinecone",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook0/pinecone"
+            }
+          },
+          {
+            "when": "fox",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook0/fox"
+            }
+          },
+          {
+            "when": "polar_bear",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook0/polar_bear"
+            }
+          },
+          {
+            "when": "mushroom",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook0/mushroom"
+            }
+          },
+          {
+            "when": "cocoa",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook0/cocoa"
+            }
+          },
+          {
+            "when": "boots",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook0/boots"
+            }
+          },
+          {
+            "when": "gift_mini",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook0/gift_mini"
+            }
           }
         ],
         "fallback": {
@@ -220,6 +367,90 @@
             "model": {
               "type": "minecraft:model",
               "model": "meowchristmas:item/tree/hook1/gingerbread"
+            }
+          },
+          {
+            "when": "petya",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook1/petya"
+            }
+          },
+          {
+            "when": "reindeer",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook1/reindeer"
+            }
+          },
+          {
+            "when": "stocking",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook1/stocking"
+            }
+          },
+          {
+            "when": "lantern",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook1/lantern"
+            }
+          },
+          {
+            "when": "icicle",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook1/icicle"
+            }
+          },
+          {
+            "when": "pinecone",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook1/pinecone"
+            }
+          },
+          {
+            "when": "fox",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook1/fox"
+            }
+          },
+          {
+            "when": "polar_bear",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook1/polar_bear"
+            }
+          },
+          {
+            "when": "mushroom",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook1/mushroom"
+            }
+          },
+          {
+            "when": "cocoa",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook1/cocoa"
+            }
+          },
+          {
+            "when": "boots",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook1/boots"
+            }
+          },
+          {
+            "when": "gift_mini",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook1/gift_mini"
             }
           }
         ],
@@ -287,6 +518,90 @@
               "type": "minecraft:model",
               "model": "meowchristmas:item/tree/hook2/gingerbread"
             }
+          },
+          {
+            "when": "petya",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook2/petya"
+            }
+          },
+          {
+            "when": "reindeer",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook2/reindeer"
+            }
+          },
+          {
+            "when": "stocking",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook2/stocking"
+            }
+          },
+          {
+            "when": "lantern",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook2/lantern"
+            }
+          },
+          {
+            "when": "icicle",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook2/icicle"
+            }
+          },
+          {
+            "when": "pinecone",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook2/pinecone"
+            }
+          },
+          {
+            "when": "fox",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook2/fox"
+            }
+          },
+          {
+            "when": "polar_bear",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook2/polar_bear"
+            }
+          },
+          {
+            "when": "mushroom",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook2/mushroom"
+            }
+          },
+          {
+            "when": "cocoa",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook2/cocoa"
+            }
+          },
+          {
+            "when": "boots",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook2/boots"
+            }
+          },
+          {
+            "when": "gift_mini",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook2/gift_mini"
+            }
           }
         ],
         "fallback": {
@@ -352,6 +667,90 @@
             "model": {
               "type": "minecraft:model",
               "model": "meowchristmas:item/tree/hook3/gingerbread"
+            }
+          },
+          {
+            "when": "petya",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook3/petya"
+            }
+          },
+          {
+            "when": "reindeer",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook3/reindeer"
+            }
+          },
+          {
+            "when": "stocking",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook3/stocking"
+            }
+          },
+          {
+            "when": "lantern",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook3/lantern"
+            }
+          },
+          {
+            "when": "icicle",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook3/icicle"
+            }
+          },
+          {
+            "when": "pinecone",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook3/pinecone"
+            }
+          },
+          {
+            "when": "fox",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook3/fox"
+            }
+          },
+          {
+            "when": "polar_bear",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook3/polar_bear"
+            }
+          },
+          {
+            "when": "mushroom",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook3/mushroom"
+            }
+          },
+          {
+            "when": "cocoa",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook3/cocoa"
+            }
+          },
+          {
+            "when": "boots",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook3/boots"
+            }
+          },
+          {
+            "when": "gift_mini",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook3/gift_mini"
             }
           }
         ],
@@ -419,6 +818,90 @@
               "type": "minecraft:model",
               "model": "meowchristmas:item/tree/hook4/gingerbread"
             }
+          },
+          {
+            "when": "petya",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook4/petya"
+            }
+          },
+          {
+            "when": "reindeer",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook4/reindeer"
+            }
+          },
+          {
+            "when": "stocking",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook4/stocking"
+            }
+          },
+          {
+            "when": "lantern",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook4/lantern"
+            }
+          },
+          {
+            "when": "icicle",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook4/icicle"
+            }
+          },
+          {
+            "when": "pinecone",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook4/pinecone"
+            }
+          },
+          {
+            "when": "fox",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook4/fox"
+            }
+          },
+          {
+            "when": "polar_bear",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook4/polar_bear"
+            }
+          },
+          {
+            "when": "mushroom",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook4/mushroom"
+            }
+          },
+          {
+            "when": "cocoa",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook4/cocoa"
+            }
+          },
+          {
+            "when": "boots",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook4/boots"
+            }
+          },
+          {
+            "when": "gift_mini",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook4/gift_mini"
+            }
           }
         ],
         "fallback": {
@@ -484,6 +967,107 @@
             "model": {
               "type": "minecraft:model",
               "model": "meowchristmas:item/tree/hook5/gingerbread"
+            }
+          },
+          {
+            "when": "petya",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook5/petya"
+            }
+          },
+          {
+            "when": "reindeer",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook5/reindeer"
+            }
+          },
+          {
+            "when": "stocking",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook5/stocking"
+            }
+          },
+          {
+            "when": "lantern",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook5/lantern"
+            }
+          },
+          {
+            "when": "icicle",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook5/icicle"
+            }
+          },
+          {
+            "when": "pinecone",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook5/pinecone"
+            }
+          },
+          {
+            "when": "fox",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook5/fox"
+            }
+          },
+          {
+            "when": "polar_bear",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook5/polar_bear"
+            }
+          },
+          {
+            "when": "mushroom",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook5/mushroom"
+            }
+          },
+          {
+            "when": "cocoa",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook5/cocoa"
+            }
+          },
+          {
+            "when": "boots",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook5/boots"
+            }
+          },
+          {
+            "when": "gift_mini",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/hook5/gift_mini"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "index": 10,
+        "cases": [
+          {
+            "when": "postbox",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/postbox"
             }
           }
         ],
