@@ -152,10 +152,32 @@
               "type": "minecraft:model",
               "model": "meowchristmas:item/tree/presents"
             }
+          },
+          {
+            "when": "gift_pile",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/gift_pile"
+            }
+          },
+          {
+            "when": "plush_party",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/plush_party"
+            }
+          },
+          {
+            "when": "polar_express",
+            "model": {
+              "type": "minecraft:model",
+              "model": "meowchristmas:item/tree/polar_express"
+            }
           }
         ],
         "fallback": {
-          "type": "minecraft:empty"
+          "type": "minecraft:model",
+          "model": "meowchristmas:item/tree/planter"
         }
       },
       {
